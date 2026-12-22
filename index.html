@@ -1,0 +1,200 @@
+HTML 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b2b">
+<title>M1 Sniper Scalper</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #0c1422;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h1 { font-size: 22px; }
+
+.card {
+  background: #19283b;
+  border-radius: 14px;
+  padding: 17px;
+  margin: 15px 0;
+}
+
+.status {
+  color: #ffca58;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+label {
+  display: block;
+  margin: 12px 0 6px;
+  color: #bdcce0;
+}
+
+select, input {
+  width: 100%;
+  padding: 13px;
+  background: #263951;
+  color: white;
+  border: 1px solid #42536b;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+button {
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.buttons button { flex: 1; }
+
+.start { background: #159b63; }
+.stop { background: #d33e4b; }
+.buy { background: #168e66; }
+.sell { background: #c33d4a; }
+
+small { color: #a8b8ca; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #9aabc0;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎯 M1 SNIPER</h1>
+  <small>VERSION 1.0</small>
+</header>
+
+<div class="card">
+  <small>ROBOT STATUS</small>
+  <p class="status" id="status">DISCONNECTED</p>
+  <small id="message">
+    Demo dashboard. MT5 connection not configured.
+  </small>
+
+  <div class="buttons">
+    <button class="start" onclick="startEA()">START EA</button>
+    <button class="stop" onclick="stopEA()">STOP EA</button>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Trading Settings</h3>
+
+  <label>Trading Pair</label>
+  <select id="pair">
+    <option>EURUSD</option>
+    <option>GBPUSD</option>
+  </select>
+
+  <label>Timeframe</label>
+  <select disabled>
+    <option>M1 - 1 Minute</option>
+  </select>
+
+  <div class="grid">
+    <div>
+      <label>Lot Size</label>
+      <input id="lot" type="number"
+        value="0.01" min="0.01" step="0.01">
+    </div>
+
+    <div>
+      <label>Risk %</label>
+      <input id="risk" type="number"
+        value="1" min="0.1" max="2" step="0.1">
+    </div>
+
+    <div>
+      <label>Stop Loss (points)</label>
+      <input id="sl" type="number" value="150">
+    </div>
+
+    <div>
+      <label>Take Profit (points)</label>
+      <input id="tp" type="number" value="300">
+    </div>
+  </div>
+
+  <p><small>Settings are local demo values until MT5 is connected.</small></p>
+</div>
+
+<div class="card">
+  <h3>Manual Trading</h3>
+  <div class="buttons">
+    <button class="buy" onclick="alert('Demo only: MT5 is not connected.')">
+      BUY
+    </button>
+    <button class="sell" onclick="alert('Demo only: MT5 is not connected.')">
+      SELL
+    </button>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Account Overview</h3>
+  <p>Balance: <b>Not connected</b></p>
+  <p>Open Trades: <b>Not connected</b></p>
+  <p>Profit/Loss: <b>Not connected</b></p>
+</div>
+
+<footer>
+  M1 SNIPER SCALPER<br>
+  Trading involves risk. Test with a demo account.
+</footer>
+
+<script>
+function startEA() {
+  document.getElementById("status").textContent =
+    "DEMO MODE";
+  document.getElementById("message").textContent =
+    "Dashboard started. No MT5 trades are being placed.";
+}
+
+function stopEA() {
+  document.getElementById("status").textContent =
+    "STOPPED";
+  document.getElementById("message").textContent =
+    "Dashboard stopped. MT5 connection not configured.";
+}
+</script>
+
+</body>
+</html>
