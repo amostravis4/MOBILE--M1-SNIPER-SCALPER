@@ -198,12 +198,5 @@ function stopEA() {
 </script>
 
 </script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .then(() => console.log("M1 Sniper ready"))
-      .catch(error => console.error(error));
-  });
-}
     </script>>
 </html>
